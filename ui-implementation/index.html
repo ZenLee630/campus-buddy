@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:,">
+<meta name="theme-color" content="#F1F2EA">
+<title>专注小宠 · 可交互原型</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="showcase">
+  <aside class="showcase-side" aria-label="主题与演示控制">
+    <p class="side-kicker">FocusPet · Prototype</p>
+    <h1 class="side-title">专注小宠</h1>
+    <p class="side-sub">和栗子一起，专注、慢慢长大。</p>
+
+    <div class="theme-picker" role="radiogroup" aria-label="界面主题">
+      <p class="picker-label">界面主题</p>
+      <button type="button" class="theme-opt" role="radio" data-set-theme="quiet" aria-checked="false">
+        <span class="swatch swatch-quiet" aria-hidden="true"></span>
+        <span class="theme-copy"><strong>安静计时器</strong><small>极简功能主义 · 极简留白</small></span>
+      </button>
+      <button type="button" class="theme-opt" role="radio" data-set-theme="cassette" aria-checked="false">
+        <span class="swatch swatch-cassette" aria-hidden="true"></span>
+        <span class="theme-copy"><strong>磁带未来</strong><small>复古未来主义 · 像素栗子</small></span>
+      </button>
+      <button type="button" class="theme-opt" role="radio" data-set-theme="moss" aria-checked="false">
+        <span class="swatch swatch-moss" aria-hidden="true"></span>
+        <span class="theme-copy"><strong>苔藓与栗子</strong><small>自然有机感 · 苔藓场景</small></span>
+      </button>
+      <button type="button" class="theme-opt" role="radio" data-set-theme="glass" aria-checked="false">
+        <span class="swatch swatch-glass" aria-hidden="true"></span>
+        <span class="theme-copy"><strong>液态玻璃</strong><small>毛玻璃浮层 · 松绿金边</small></span>
+      </button>
+    </div>
+
+    <div class="side-actions">
+      <button type="button" id="side-seed">载入一周示例</button>
+      <button type="button" id="side-reset">重新开始演示</button>
+    </div>
+    <p class="side-note">同一套功能逻辑 · 四套主题可随时切换 · 纯离线，数据只存在本机</p>
+  </aside>
+
+  <div class="phone-wrap">
+    <div class="device" id="device" data-theme="moss" data-screen="onboarding" data-state="idle" data-pet="idle">
+      <div class="device-screen">
+        <div class="scanlines" aria-hidden="true"></div>
+        <svg class="vine" viewBox="0 0 48 640" preserveAspectRatio="none" aria-hidden="true">
+          <path class="vine-base" d="M30 0 C8 110 40 200 16 320 C-4 420 30 520 14 640"/>
+          <path class="vine-grow" id="vine-grow" pathLength="100" d="M30 0 C8 110 40 200 16 320 C-4 420 30 520 14 640"/>
+          <g class="vine-leaves" fill="#5B7A55" opacity=".55">
+            <ellipse cx="16" cy="92" rx="9" ry="4" transform="rotate(-32 16 92)"/>
+            <ellipse cx="26" cy="176" rx="9" ry="4" transform="rotate(28 26 176)"/>
+            <ellipse cx="22" cy="266" rx="9" ry="4" transform="rotate(-30 22 266)"/>
+            <ellipse cx="10" cy="356" rx="9" ry="4" transform="rotate(30 10 356)"/>
+            <ellipse cx="22" cy="446" rx="9" ry="4" transform="rotate(-28 22 446)"/>
+            <ellipse cx="12" cy="536" rx="9" ry="4" transform="rotate(26 12 536)"/>
+          </g>
+        </svg>
+
+        <header class="appbar" id="appbar">
+          <div class="brand-wrap">
+            <span class="brand">专注小宠</span>
+            <span class="date" id="today-date"></span>
+          </div>
+          <div class="hud-extra" aria-hidden="true">
+            <span class="rec"><i></i>REC</span>
+            <span id="hud-time">25:00 / SP</span>
+            <span class="hud-mode" id="hud-mode">FOCUS</span>
+          </div>
+          <button type="button" class="level-chip" id="level-chip" aria-label="切换查看统计">
+            <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M13.5 2.5C7.8 2.5 4 5 4 9.2c0 1 .3 1.8.8 2.4L3 13.4l1 1 1.8-1.8c.7.5 1.5.8 2.5.8 4.2 0 5.7-4.7 5.7-10.9Z"/></svg>
+            <span id="level-text">Lv.1</span>
+          </button>
+        </header>
+
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+        <!-- 首次说明 -->
+        <section class="page page-onboarding" id="page-onboarding" aria-label="首次说明">
+          <div class="onboard-art" aria-hidden="true">
+            <span class="onboard-halo"></span>
+            <img class="onboard-pet onboard-pet-photo" src="assets/lizi-uniform.webp" alt="">
+            <img class="onboard-pet onboard-pet-pixel" src="assets/lizi-pixel-uniform.png" alt="">
+          </div>
+          <h2 class="onboard-title">这是你的小宠</h2>
+          <p class="onboard-text">这是你的小宠，专注就能让它长大，所有数据只存在本机</p>
+          <button type="button" class="primary-btn" id="btn-onboard-start">开始</button>
+        </section>
+
+        <!-- 专注 -->
+        <section class="page page-focus" id="page-focus" aria-label="专注" hidden>
+          <div class="focus-meta">
+            <span id="focus-date-label"></span>
+            <span class="focus-state-label" id="focus-state-label">待机</span>
+          </div>
+
+          <div class="pet-stage" id="pet-stage">
+            <div class="pet-art pet-art-quiet" aria-hidden="true">
+              <span class="glass-pet-glow"></span>
+              <img id="pet-quiet" src="assets/lizi-uniform.webp" alt="">
+            </div>
+
+            <div class="pet-art pet-art-cassette" aria-hidden="true">
+              <span class="pet-stars" id="pet-stars">+</span>
+              <img id="pet-pixel" src="assets/lizi-pixel-uniform.png" width="102" height="204" alt="">
+            </div>
+
+            <div class="pet-art pet-art-moss" aria-hidden="true">
+              <span class="moss-glow"></span>
+              <svg class="moss-scene" viewBox="0 0 280 240">
+                <defs>
+                  <radialGradient id="mossLight" cx="50%" cy="30%" r="75%">
+                    <stop offset="0%" stop-color="#8AA67F"/>
+                    <stop offset="100%" stop-color="#5B7A55"/>
+                  </radialGradient>
+                </defs>
+                <ellipse cx="140" cy="214" rx="124" ry="18" fill="#2C4438" opacity=".10"/>
+                <path d="M16 204 C38 166 92 154 140 158 C192 150 246 170 264 204 C240 222 198 228 140 228 C82 228 40 222 16 204 Z" fill="url(#mossLight)"/>
+                <path d="M40 196 C70 176 110 170 140 172 C182 168 220 180 242 198 C218 212 182 216 140 216 C98 216 64 210 40 196 Z" fill="#5B7A55" opacity=".55"/>
+                <ellipse cx="42" cy="198" rx="17" ry="10" fill="#D9CEB8"/>
+                <ellipse cx="44" cy="195" rx="12" ry="6" fill="#E6DCC9"/>
+                <ellipse cx="242" cy="196" rx="15" ry="9" fill="#CFC3AB"/>
+                <ellipse cx="243" cy="193" rx="10" ry="5" fill="#DED4C0"/>
+                <path d="M60 190 C52 168 46 152 38 138" fill="none" stroke="#2C4438" stroke-width="2.4" stroke-linecap="round"/>
+                <ellipse cx="38" cy="132" rx="7" ry="3.5" transform="rotate(-52 38 132)" fill="#5B7A55"/>
+                <ellipse cx="46" cy="146" rx="7" ry="3.5" transform="rotate(-18 46 146)" fill="#5B7A55"/>
+                <ellipse cx="54" cy="162" rx="7" ry="3.5" transform="rotate(14 54 162)" fill="#5B7A55"/>
+                <path d="M224 190 C234 170 242 156 252 144" fill="none" stroke="#2C4438" stroke-width="2.4" stroke-linecap="round"/>
+                <ellipse cx="252" cy="138" rx="7" ry="3.5" transform="rotate(52 252 138)" fill="#5B7A55"/>
+                <ellipse cx="244" cy="150" rx="7" ry="3.5" transform="rotate(18 244 150)" fill="#5B7A55"/>
+                <ellipse cx="235" cy="165" rx="7" ry="3.5" transform="rotate(-14 235 165)" fill="#5B7A55"/>
+                <g class="moss-zzz" fill="#5B7A55" font-family="Georgia, serif" font-weight="300">
+                  <text x="218" y="66" font-size="20">z</text>
+                  <text x="232" y="48" font-size="14">z</text>
+                </g>
+              </svg>
+              <img id="pet-moss" src="assets/lizi-uniform.webp" alt="">
+            </div>
+
+            <p class="pet-bubble" id="pet-bubble">一起开始吧</p>
+          </div>
+
+          <div class="timer-zone">
+            <span class="mode-label" id="mode-label">专注</span>
+            <div class="timer" id="timer" role="timer" aria-live="off">25:00</div>
+            <div class="progress" aria-hidden="true"><i id="progress-bar"></i></div>
+          </div>
+
+          <div class="mode-tabs" id="mode-tabs" role="radiogroup" aria-label="计时模式">
+            <button type="button" role="radio" class="mode-tab active" data-mode="focus" aria-checked="true">专注</button>
+            <button type="button" role="radio" class="mode-tab" data-mode="short" aria-checked="false">短休</button>
+            <button type="button" role="radio" class="mode-tab" data-mode="long" aria-checked="false">长休</button>
+          </div>
+
+          <div class="focus-actions">
+            <button type="button" class="ghost-btn" id="btn-abandon" hidden>放弃本轮</button>
+            <button type="button" class="primary-btn" id="btn-main">开始专注</button>
+          </div>
+          <p class="round-hint" id="round-hint" hidden>该长休息了</p>
+        </section>
+
+        <!-- 统计 -->
+        <section class="page page-stats" id="page-stats" aria-label="统计" hidden>
+          <div class="page-head">
+            <h2 class="page-title">统计</h2>
+            <span class="page-sub" id="stats-level">Lv.1 · 0 经验</span>
+          </div>
+
+          <div class="stats-summary">
+            <div class="metric">
+              <span class="metric-label">今日完成</span>
+              <strong id="stat-today-count">0</strong>
+              <span class="metric-unit">个番茄</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">今日专注</span>
+              <strong id="stat-today-min">0</strong>
+              <span class="metric-unit">分钟</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">连续打卡</span>
+              <strong id="stat-streak">0</strong>
+              <span class="metric-unit">天</span>
+            </div>
+          </div>
+
+          <div class="pet-summary">
+            <div class="pet-summary-row">
+              <span>栗子状态</span>
+              <strong id="pet-summary-state">待机</strong>
+            </div>
+            <div class="bar-line">
+              <span class="bar-label">心情</span>
+              <div class="mini-bar mood-bar" role="progressbar" aria-label="栗子心情" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70"><i id="mood-fill"></i></div>
+              <strong id="stat-mood">70</strong>
+            </div>
+            <div class="bar-line">
+              <span class="bar-label">经验</span>
+              <div class="mini-bar exp-bar" role="progressbar" aria-label="栗子经验" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="exp-fill"></i></div>
+              <strong id="stat-exp">0 / 100</strong>
+            </div>
+          </div>
+
+          <section class="week-section" aria-labelledby="week-title">
+            <div class="section-head">
+              <h3 id="week-title">近 7 天</h3>
+              <span id="week-total"></span>
+            </div>
+            <div class="week-chart" id="week-chart" role="list" aria-label="近 7 天专注分钟"></div>
+          </section>
+
+          <section class="records-section" aria-labelledby="records-title">
+            <div class="section-head">
+              <h3 id="records-title">最近记录</h3>
+              <span id="records-count"></span>
+            </div>
+            <div class="record-list" id="record-list"></div>
+            <div class="empty-state" id="records-empty" hidden>
+              <p>今天还没有记录</p>
+              <button type="button" class="primary-btn" id="btn-empty-focus">开始专注</button>
+            </div>
+          </section>
+        </section>
+
+        <!-- 设置 -->
+        <section class="page page-settings" id="page-settings" aria-label="设置" hidden>
+          <div class="page-head">
+            <h2 class="page-title">设置</h2>
+          </div>
+
+          <section class="settings-group">
+            <h3>时长</h3>
+            <div class="duration-grid">
+              <label class="field">
+                <span class="field-label">专注（分钟）</span>
+                <input type="number" id="input-focus-min" inputmode="numeric" min="1" max="120" step="1" value="25" aria-describedby="err-focus-min">
+                <span class="field-error" id="err-focus-min" role="alert" hidden></span>
+              </label>
+              <label class="field">
+                <span class="field-label">短休（分钟）</span>
+                <input type="number" id="input-short-min" inputmode="numeric" min="1" max="120" step="1" value="5" aria-describedby="err-short-min">
+                <span class="field-error" id="err-short-min" role="alert" hidden></span>
+              </label>
+              <label class="field">
+                <span class="field-label">长休（分钟）</span>
+                <input type="number" id="input-long-min" inputmode="numeric" min="1" max="120" step="1" value="15" aria-describedby="err-long-min">
+                <span class="field-error" id="err-long-min" role="alert" hidden></span>
+              </label>
+            </div>
+            <p class="field-hint">1–120 分钟，修改后新开始的番茄按新时长走</p>
+          </section>
+
+          <section class="settings-group">
+            <h3>提醒</h3>
+            <label class="switch-row"><span>声音</span><input type="checkbox" id="toggle-sound" role="switch" checked><i class="switch-ui" aria-hidden="true"></i></label>
+            <label class="switch-row"><span>震动</span><input type="checkbox" id="toggle-vibrate" role="switch" checked><i class="switch-ui" aria-hidden="true"></i></label>
+            <label class="switch-row"><span>通知</span><input type="checkbox" id="toggle-notify" role="switch" checked><i class="switch-ui" aria-hidden="true"></i></label>
+          </section>
+
+          <section class="settings-group">
+            <h3>界面风格</h3>
+            <div class="theme-choices" role="radiogroup" aria-label="界面风格">
+              <button type="button" class="theme-choice" role="radio" data-set-theme="quiet" aria-checked="false">安静计时器</button>
+              <button type="button" class="theme-choice" role="radio" data-set-theme="cassette" aria-checked="false">磁带未来</button>
+              <button type="button" class="theme-choice" role="radio" data-set-theme="moss" aria-checked="false">苔藓与栗子</button>
+              <button type="button" class="theme-choice" role="radio" data-set-theme="glass" aria-checked="false">液态玻璃</button>
+            </div>
+          </section>
+
+          <section class="settings-group">
+            <h3>数据</h3>
+            <div class="data-actions">
+              <button type="button" class="wide-btn" id="btn-export">导出为 JSON 文件</button>
+              <button type="button" class="wide-btn" id="btn-import">导入 JSON 文件</button>
+              <input type="file" id="import-file" accept="application/json,.json" hidden>
+              <button type="button" class="wide-btn danger" id="btn-clear">清除数据</button>
+            </div>
+            <p class="import-feedback" id="import-feedback" role="alert" hidden></p>
+          </section>
+
+          <section class="settings-group about">
+            <h3>关于</h3>
+            <p class="about-line">专注小宠 v3.0 · 把番茄钟的专注时长，变成一只校园桌宠的成长。</p>
+            <p class="about-line">纯单机运行，所有数据只存在本机，不联网、无账号。</p>
+          </section>
+        </section>
+
+        <nav class="bottom-nav" id="bottom-nav" aria-label="主导航">
+          <button type="button" class="nav-btn" data-nav="focus" aria-current="page">
+            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 3h5"/></g></svg>
+            <span>专注</span>
+          </button>
+          <button type="button" class="nav-btn" data-nav="stats">
+            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5 20V13M10 20V6M15 20v-9M20 20V9"/></g></svg>
+            <span>统计</span>
+          </button>
+          <button type="button" class="nav-btn" data-nav="settings">
+            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></g></svg>
+            <span>设置</span>
+          </button>
+        </nav>
+
+        <!-- 完成卡片 -->
+        <div class="overlay" id="done-overlay" hidden>
+          <div class="overlay-card done-card" role="dialog" aria-modal="true" aria-labelledby="done-title">
+            <div class="done-head">
+              <span class="done-stamp">录制完成</span>
+              <span class="done-tape-no">TAPE NO.004</span>
+            </div>
+            <h2 id="done-title">完成啦</h2>
+            <p class="done-sub" id="done-sub">栗子跳起来了</p>
+            <div class="reward-row">
+              <div class="reward"><span>经验</span><strong>+10</strong></div>
+              <div class="reward"><span>心情</span><strong>+2</strong></div>
+            </div>
+            <p class="round-break-hint" id="done-round-hint" hidden>该长休息了</p>
+            <div class="done-actions">
+              <button type="button" class="primary-btn" id="btn-short-break">短休 5 分钟</button>
+              <button type="button" class="secondary-btn" id="btn-long-break">长休 15 分钟</button>
+              <button type="button" class="text-btn" id="btn-no-break">先不休息</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 放弃确认 -->
+        <div class="overlay" id="abandon-overlay" hidden>
+          <div class="overlay-card confirm-card" role="alertdialog" aria-modal="true" aria-labelledby="abandon-title">
+            <h2 id="abandon-title">放弃本轮？</h2>
+            <p class="confirm-text">本次不计完成，经验 +0，心情 −5。</p>
+            <div class="confirm-actions">
+              <button type="button" class="primary-btn danger" id="btn-abandon-yes">确认放弃</button>
+              <button type="button" class="secondary-btn" id="btn-abandon-no">继续专注</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 清除确认 -->
+        <div class="overlay" id="clear-overlay" hidden>
+          <div class="overlay-card confirm-card" role="alertdialog" aria-modal="true" aria-labelledby="clear-title">
+            <h2 id="clear-title">清除所有数据？</h2>
+            <p class="confirm-text">清空全部专注记录与栗子状态（回到 1 级、经验 0、心情 70、连续 0），不可恢复。</p>
+            <div class="confirm-actions">
+              <button type="button" class="primary-btn danger" id="btn-clear-yes">确认清除</button>
+              <button type="button" class="secondary-btn" id="btn-clear-no">取消</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
