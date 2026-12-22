@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
@@ -38,8 +38,19 @@
     <div class="side-actions">
       <button type="button" id="side-seed">载入一周示例</button>
       <button type="button" id="side-reset">重新开始演示</button>
+      <button type="button" id="side-home">预览桌面</button>
     </div>
-    <p class="side-note">同一套功能逻辑 · 四套主题可随时切换 · 纯离线，数据只存在本机</p>
+
+    <div class="form-picker" role="group" aria-label="宠物形态预览">
+      <p class="picker-label">宠物形态</p>
+      <div class="form-opts">
+        <button type="button" data-form-preview="normal" aria-pressed="false">正常</button>
+        <button type="button" data-form-preview="energetic" aria-pressed="false">充满活力</button>
+        <button type="button" data-form-preview="tired" aria-pressed="false">疲惫</button>
+        <button type="button" data-form-preview="hungry" aria-pressed="false">饥饿</button>
+      </div>
+    </div>
+    <p class="side-note">专注与记录纯离线运行 · 聊天回复为本地演示 · 数据只存在本机</p>
   </aside>
 
   <div class="phone-wrap">
@@ -69,6 +80,9 @@
             <span id="hud-time">25:00 / SP</span>
             <span class="hud-mode" id="hud-mode">FOCUS</span>
           </div>
+          <button type="button" class="appbar-desk" id="btn-desktop-view" aria-label="查看桌面" hidden>
+            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 5.5h3"/></g></svg>
+          </button>
           <button type="button" class="level-chip" id="level-chip" aria-label="切换查看统计">
             <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M13.5 2.5C7.8 2.5 4 5 4 9.2c0 1 .3 1.8.8 2.4L3 13.4l1 1 1.8-1.8c.7.5 1.5.8 2.5.8 4.2 0 5.7-4.7 5.7-10.9Z"/></svg>
             <span id="level-text">Lv.1</span>
@@ -140,6 +154,13 @@
             </div>
 
             <p class="pet-bubble" id="pet-bubble">一起开始吧</p>
+            <p class="pet-status" id="pet-status" aria-live="polite"><i class="pet-status-dot" aria-hidden="true"></i><span id="pet-status-text">正常 · 待机</span></p>
+            <span class="pet-form-mark" aria-hidden="true">
+              <svg class="fm fm-energetic" width="24" height="24" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l1.9 5.6L19.5 9l-5.6 1.4L12 16l-1.9-5.6L4.5 9l5.6-1.4L12 2Z"/><circle cx="19" cy="17" r="1.6" fill="currentColor"/><circle cx="6" cy="18" r="1.2" fill="currentColor"/></svg>
+              <svg class="fm fm-tired" width="24" height="24" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M15 5h4l-4 5h4M8 12h4l-4 5h4"/><path fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" d="M20 16c0 2-1.5 3.5-3.5 3.5"/></svg>
+              <svg class="fm fm-hungry" width="24" height="24" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M4 13h16a8 8 0 0 1-16 0ZM8 6c0 1.2 1 1.2 1 2.4M12 5c0 1.2 1 1.2 1 2.4M16 6c0 1.2 1 1.2 1 2.4"/></svg>
+            </span>
+            <span class="pet-fx" aria-hidden="true"><i></i><i></i><i></i></span>
           </div>
 
           <div class="timer-zone">
@@ -188,6 +209,10 @@
 
           <div class="pet-summary">
             <div class="pet-summary-row">
+              <span>栗子形态</span>
+              <strong id="pet-summary-form">正常</strong>
+            </div>
+            <div class="pet-summary-row">
               <span>栗子状态</span>
               <strong id="pet-summary-state">待机</strong>
             </div>
@@ -222,6 +247,48 @@
               <button type="button" class="primary-btn" id="btn-empty-focus">开始专注</button>
             </div>
           </section>
+        </section>
+
+        <!-- 聊天 -->
+        <section class="page page-chat" id="page-chat" aria-label="和栗子聊聊" hidden>
+          <div class="chat-head">
+            <span class="chat-avatar" aria-hidden="true">
+              <img class="chat-avatar-photo" id="chat-avatar-photo" src="assets/lizi-uniform.webp" alt="">
+              <img class="chat-avatar-pixel" id="chat-avatar-pixel" src="assets/lizi-pixel-uniform.png" alt="">
+            </span>
+            <div class="chat-who">
+              <h2 class="chat-title">栗子</h2>
+              <p class="chat-mood" id="chat-mood">正常 · 待机</p>
+            </div>
+            <span class="chat-link" id="chat-link" aria-live="polite" hidden></span>
+            <button type="button" class="chat-clear" id="btn-chat-clear" aria-label="清空对话">清空</button>
+          </div>
+
+          <div class="chat-body" id="chat-body">
+            <div class="chat-list" id="chat-list" role="log" aria-live="polite" aria-relevant="additions"></div>
+            <div class="chat-empty" id="chat-empty">
+              <img class="chat-empty-pet" id="chat-empty-pet" src="assets/lizi-uniform.webp" alt="">
+              <p class="chat-empty-title" id="chat-empty-title">想聊点什么？</p>
+              <div class="chat-suggest" id="chat-suggest">
+                <button type="button" data-suggest="今天有点累">今天有点累</button>
+                <button type="button" data-suggest="陪我专注">陪我专注</button>
+                <button type="button" data-suggest="夸夸我">夸夸我</button>
+              </div>
+              <button type="button" class="chat-setup-btn" id="btn-chat-setup" hidden>去设置填密钥</button>
+            </div>
+          </div>
+
+          <div class="chat-error" id="chat-error" role="alert" hidden>
+            <span id="chat-error-text"></span>
+            <button type="button" id="btn-chat-retry">重试</button>
+          </div>
+
+          <form class="chat-input-row" id="chat-form" autocomplete="off">
+            <input type="text" id="chat-input" maxlength="500" placeholder="和栗子说点什么…" aria-label="输入消息" autocomplete="off" spellcheck="false">
+            <button type="submit" class="chat-send" id="chat-send" aria-label="发送">
+              <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4.5 12 20 4.5 12.5 20l-2.2-6.3L4.5 12Z"/></svg>
+            </button>
+          </form>
         </section>
 
         <!-- 设置 -->
@@ -260,6 +327,11 @@
           </section>
 
           <section class="settings-group">
+            <h3>桌面宠物</h3>
+            <label class="switch-row"><span>显示在桌面</span><input type="checkbox" id="toggle-desktop" role="switch"><i class="switch-ui" aria-hidden="true"></i></label>
+          </section>
+
+          <section class="settings-group">
             <h3>界面风格</h3>
             <div class="theme-choices" role="radiogroup" aria-label="界面风格">
               <button type="button" class="theme-choice" role="radio" data-set-theme="quiet" aria-checked="false">安静计时器</button>
@@ -280,10 +352,41 @@
             <p class="import-feedback" id="import-feedback" role="alert" hidden></p>
           </section>
 
+          <section class="settings-group">
+            <h3>AI 聊天</h3>
+            <label class="switch-row"><span>使用云端接口</span><input type="checkbox" id="toggle-cloud" role="switch" checked><i class="switch-ui" aria-hidden="true"></i></label>
+            <label class="field persona-field">
+              <span class="field-label">API 密钥</span>
+              <span class="key-row">
+                <input type="password" id="input-api-key" placeholder="sk-…" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="err-api-key">
+                <button type="button" class="key-toggle" id="btn-key-toggle" aria-label="显示密钥" aria-pressed="false">显示</button>
+              </span>
+              <span class="field-error" id="err-api-key" role="alert" hidden></span>
+            </label>
+            <div class="persona-grid">
+              <label class="field">
+                <span class="field-label">接口地址</span>
+                <input type="url" id="input-api-endpoint" placeholder="https://api.deepseek.com/chat/completions" autocomplete="off" spellcheck="false">
+              </label>
+              <label class="field">
+                <span class="field-label">模型名</span>
+                <input type="text" id="input-api-model" placeholder="deepseek-chat" autocomplete="off" spellcheck="false">
+              </label>
+            </div>
+            <div class="persona-actions">
+              <button type="button" class="wide-btn is-primary" id="btn-api-save">保存密钥</button>
+              <button type="button" class="wide-btn" id="btn-api-test">测试连接</button>
+              <button type="button" class="wide-btn danger" id="btn-api-clear">清除密钥</button>
+            </div>
+            <p class="persona-status" id="api-status" aria-live="polite"><i class="status-dot" aria-hidden="true"></i><span id="api-status-text">未配置</span></p>
+            <p class="import-feedback persona-feedback" id="api-feedback" role="status" hidden></p>
+            <p class="field-hint">密钥只存在本机浏览器，不随备份导出、不上传；只有聊天和「测试连接」会请求这个地址。</p>
+          </section>
+
           <section class="settings-group about">
             <h3>关于</h3>
-            <p class="about-line">专注小宠 v3.0 · 把番茄钟的专注时长，变成一只校园桌宠的成长。</p>
-            <p class="about-line">纯单机运行，所有数据只存在本机，不联网、无账号。</p>
+            <p class="about-line">专注小宠 v3.2 · 把番茄钟的专注时长，变成一只校园桌宠的成长。</p>
+            <p class="about-line">专注、记录与桌面宠物不依赖网络；聊天需配置云端接口，数据只存在本机。</p>
           </section>
         </section>
 
@@ -295,6 +398,13 @@
           <button type="button" class="nav-btn" data-nav="stats">
             <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5 20V13M10 20V6M15 20v-9M20 20V9"/></g></svg>
             <span>统计</span>
+          </button>
+          <button type="button" class="nav-btn" data-nav="chat" id="nav-chat">
+            <span class="nav-chat-ico">
+              <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16A1.5 1.5 0 0 1 21.5 7v8.5A1.5 1.5 0 0 1 20 17H9l-4.5 3.4V17H4a1.5 1.5 0 0 1-1.5-1.5V7A1.5 1.5 0 0 1 4 5.5Z"/><path d="M8 9.5h8M8 12.5h5"/></g></svg>
+              <i class="nav-chat-dot" aria-hidden="true"></i>
+            </span>
+            <span>聊天</span>
           </button>
           <button type="button" class="nav-btn" data-nav="settings">
             <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></g></svg>
@@ -340,14 +450,79 @@
         <div class="overlay" id="clear-overlay" hidden>
           <div class="overlay-card confirm-card" role="alertdialog" aria-modal="true" aria-labelledby="clear-title">
             <h2 id="clear-title">清除所有数据？</h2>
-            <p class="confirm-text">清空全部专注记录与栗子状态（回到 1 级、经验 0、心情 70、连续 0），不可恢复。</p>
+            <p class="confirm-text">清空全部专注记录、聊天记录与栗子状态（回到 1 级、经验 0、心情 70、连续 0），不可恢复。</p>
             <div class="confirm-actions">
               <button type="button" class="primary-btn danger" id="btn-clear-yes">确认清除</button>
               <button type="button" class="secondary-btn" id="btn-clear-no">取消</button>
             </div>
           </div>
         </div>
+
+        <!-- 清空对话确认 -->
+        <div class="overlay" id="chat-clear-overlay" hidden>
+          <div class="overlay-card confirm-card" role="alertdialog" aria-modal="true" aria-labelledby="chat-clear-title">
+            <h2 id="chat-clear-title">清空对话？</h2>
+            <p class="confirm-text">删除和栗子的全部聊天记录，不可恢复。</p>
+            <div class="confirm-actions">
+              <button type="button" class="primary-btn danger" id="btn-chat-clear-yes">确认清空</button>
+              <button type="button" class="secondary-btn" id="btn-chat-clear-no">取消</button>
+            </div>
+          </div>
+        </div>
       </div>
+    </div>
+  </div>
+
+<!-- 模拟手机桌面（与手机并排显示，用于演示桌面悬浮宠物） -->
+<div class="home-phone" id="home-phone" hidden aria-label="模拟手机桌面">
+  <div class="home-status" aria-hidden="true">
+    <span id="home-clock">18:30</span>
+    <span class="home-status-icons"><i></i><i></i><i></i></span>
+  </div>
+  <div class="home-wall" aria-hidden="true">
+    <div class="home-widget">
+      <span class="home-widget-date" id="home-date">12月22日 周二</span>
+      <strong class="home-widget-time" id="home-big-clock">18:30</strong>
+    </div>
+  </div>
+  <div class="home-apps">
+    <button type="button" class="home-app" id="home-app-focus" aria-label="打开专注小宠"><i class="ha ha-1" aria-hidden="true"></i>专注小宠</button>
+    <span class="home-app" aria-hidden="true"><i class="ha ha-2"></i>日历</span>
+    <span class="home-app" aria-hidden="true"><i class="ha ha-3"></i>笔记</span>
+    <span class="home-app" aria-hidden="true"><i class="ha ha-4"></i>音乐</span>
+    <span class="home-app" aria-hidden="true"><i class="ha ha-5"></i>相机</span>
+    <span class="home-app" aria-hidden="true"><i class="ha ha-6"></i>天气</span>
+  </div>
+  <div class="home-dock" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <button type="button" class="home-close" id="home-close" aria-label="关闭桌面预览">
+    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+
+  <div class="float-pet" id="float-pet" hidden>
+    <button type="button" class="float-pet-btn" id="float-pet-btn" aria-label="打开专注小宠">
+      <img class="float-pet-photo" id="float-pet-photo" src="assets/lizi-uniform.webp" alt="" draggable="false">
+      <img class="float-pet-pixel" id="float-pet-pixel" src="assets/lizi-pixel-uniform.png" alt="" draggable="false">
+      <span class="float-pet-badge" id="float-pet-badge" aria-hidden="true">
+        <svg class="fb fb-energetic" width="16" height="16" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l1.9 5.6L19.5 9l-5.6 1.4L12 16l-1.9-5.6L4.5 9l5.6-1.4L12 2Z"/></svg>
+        <svg class="fb fb-tired" width="16" height="16" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M15 5h4l-4 5h4M8 12h4l-4 5h4"/></svg>
+        <svg class="fb fb-hungry" width="16" height="16" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 13h16a8 8 0 0 1-16 0ZM8 6c0 1.2 1 1.2 1 2.4M12 5c0 1.2 1 1.2 1 2.4M16 6c0 1.2 1 1.2 1 2.4"/></svg>
+      </span>
+    </button>
+  </div>
+</div>
+</div>
+
+<!-- 悬浮窗权限引导 -->
+<div class="overlay overlay-page" id="overlay-perm" hidden>
+  <div class="overlay-card perm-card" role="dialog" aria-modal="true" aria-labelledby="perm-title">
+    <span class="perm-icon" aria-hidden="true">
+      <svg width="30" height="30" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10 5h4"/><circle cx="16.5" cy="16.5" r="2.6" fill="currentColor" stroke="none"/></g></svg>
+    </span>
+    <h2 id="perm-title">在桌面显示栗子</h2>
+    <p class="perm-text">需要「显示在其他应用上层」权限，授权后栗子会悬浮在桌面上。</p>
+    <div class="perm-actions">
+      <button type="button" class="primary-btn" id="btn-perm-grant">允许</button>
+      <button type="button" class="secondary-btn" id="btn-perm-deny">暂不</button>
     </div>
   </div>
 </div>
