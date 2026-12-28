@@ -1,0 +1,95 @@
+{
+    "app": "focuspet",
+    "version": 2,
+    "exportedAt": 1798201045103,
+    "pet": {
+        "level": 2,
+        "exp": 150,
+        "mood": 77,
+        "streakDays": 4,
+        "lastCheckinDate": "2026-12-25",
+        "roundCount": 15
+    },
+    "sessions": [
+        {
+            "id": 1,
+            "kind": "FOCUS",
+            "plannedMin": 25,
+            "startAt": 1798164000000,
+            "endAt": 1798165500000,
+            "result": "COMPLETED",
+            "expGain": 10,
+            "createdAt": 1798165500000
+        },
+        {
+            "id": 2,
+            "kind": "FOCUS",
+            "plannedMin": 1,
+            "startAt": 1798200321888,
+            "endAt": 1798200401097,
+            "result": "COMPLETED",
+            "expGain": 10,
+            "createdAt": 1798200401097
+        },
+        {
+            "id": 3,
+            "kind": "FOCUS",
+            "plannedMin": 1,
+            "startAt": 1798200445988,
+            "endAt": 1798200460689,
+            "result": "ABANDONED",
+            "expGain": 0,
+            "createdAt": 1798200460689
+        },
+        {
+            "id": 4,
+            "kind": "SHORT_BREAK",
+            "plannedMin": 5,
+            "startAt": 1798200477819,
+            "endAt": 1798200486267,
+            "result": "ABANDONED",
+            "expGain": 0,
+            "createdAt": 1798200486267
+        },
+        {
+            "id": 5,
+            "kind": "FOCUS",
+            "plannedMin": 1,
+            "startAt": 1798200503799,
+            "endAt": 1798200578411,
+            "result": "COMPLETED",
+            "expGain": 10,
+            "createdAt": 1798200578411
+        },
+        {
+            "id": 6,
+            "kind": "FOCUS",
+            "plannedMin": 1,
+            "startAt": 1798200608368,
+            "endAt": 1798200668541,
+            "result": "COMPLETED",
+            "expGain": 10,
+            "createdAt": 1798200668541
+        },
+        {
+            "id": 7,
+            "kind": "FOCUS",
+            "plannedMin": 1,
+            "startAt": 1798200904742,
+            "endAt": 1798200964819,
+            "result": "COMPLETED",
+            "expGain": 10,
+            "createdAt": 1798200964819
+        }
+    ],
+    "settings": {
+        "focusMin": 1,
+        "shortBreakMin": 5,
+        "longBreakMin": 15,
+        "soundOn": true,
+        "vibrateOn": true,
+        "notifyOn": true,
+        "theme": "cassette",
+        "onboardingDone": true
+    }
+}
